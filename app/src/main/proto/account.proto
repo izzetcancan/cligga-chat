@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_package = "com.cligga.cliggachat.data.crypto";
+option java_multiple_files = true;
+
+package com.cligga.cliggachat.data.crypto;
+
+message AccountData {
+  bytes encrypted_identity = 1;
+  bytes wrapped_master_by_device = 2;
+  bytes salt = 3;
+  bytes public_key = 4;
+
+  string kdf_name = 5;
+  uint32 kdf_time_cost = 6;
+  uint32 kdf_memory_kb = 7;
+  uint32 kdf_parallelism = 8;
+
+  uint32 version = 9;
+}
